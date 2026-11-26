@@ -154,7 +154,7 @@ const gamesOf = t => t.W + t.L + t.T;
 const winPct = t => gamesOf(t) ? t.W / gamesOf(t) : 0;
 T.sort((a, b) => (winPct(b) - winPct(a)) || (gamesOf(b) - gamesOf(a)) || (b.T - a.T));
 const svgT = document.getElementById('teams');
-const ROWT = 14.8, TBAR_H = 13.2, TOP_OFF = 12, BX0 = X0, BW = X1 - X0;
+const ROWT = 15.6, TBAR_H = 13.8, TOP_OFF = 12, BX0 = X0, BW = X1 - X0;
 T.forEach((t, i) => {
   const y0 = i*ROWT + TOP_OFF;
   const games = t.W + t.L + t.T;
