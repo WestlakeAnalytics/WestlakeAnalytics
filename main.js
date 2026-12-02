@@ -3,12 +3,12 @@
   if (!container) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MIN_LOGOS = 3;
-  var MAX_LOGOS = 8;
-  var RAIN_DURATION_MIN_S = 4.5;
-  var RAIN_DURATION_MAX_S = 11;
-  var RAIN_SIZE_MIN_PX = 44;
-  var RAIN_SIZE_MAX_PX = 132;
+  var MIN_FLAKES = 12;
+  var MAX_FLAKES = 28;
+  var FALL_DURATION_MIN_S = 7;
+  var FALL_DURATION_MAX_S = 16;
+  var FLAKE_SIZE_MIN_PX = 7;
+  var FLAKE_SIZE_MAX_PX = 22;
   var active = [];
 
   function rand(min, max) {
@@ -20,84 +20,83 @@
   }
 
   function desiredCount() {
-    return randInt(MIN_LOGOS, MAX_LOGOS);
+    return randInt(MIN_FLAKES, MAX_FLAKES);
   }
 
-  function randomSpin() {
-    var start = rand(-22, 22);
-    var end = start + rand(-32, 32);
-    return { start: start, end: end };
-  }
-
-  function spawnLogo() {
-    if (active.length >= MAX_LOGOS) return null;
+  function spawnFlake() {
+    if (active.length >= MAX_FLAKES) return null;
 
     var el = document.createElement("span");
-    el.className = "hero-backdrop__logo";
+    el.className = "hero-backdrop__flake";
     el.setAttribute("aria-hidden", "true");
-    el.style.left = rand(4, 96).toFixed(2) + "%";
+    el.textContent = Math.random() > 0.18 ? "❄" : "•";
+    el.style.left = rand(1, 99).toFixed(2) + "%";
 
-    var sizePx = rand(RAIN_SIZE_MIN_PX, RAIN_SIZE_MAX_PX);
-    el.style.setProperty("--logo-rain-size", sizePx.toFixed(0) + "px");
+    var sizePx = rand(FLAKE_SIZE_MIN_PX, FLAKE_SIZE_MAX_PX);
+    el.style.setProperty("--flake-size", sizePx.toFixed(0) + "px");
 
     if (reduceMotion) {
-      el.style.top = rand(12, 88).toFixed(2) + "%";
+      el.style.top = rand(8, 92).toFixed(2) + "%";
+      el.style.opacity = rand(0.35, 0.8).toFixed(2);
       container.appendChild(el);
       active.push(el);
       return el;
     }
 
-    var spin = randomSpin();
-    var durationS = rand(RAIN_DURATION_MIN_S, RAIN_DURATION_MAX_S);
-    el.style.setProperty("--logo-spin-start", spin.start.toFixed(1) + "deg");
-    el.style.setProperty("--logo-spin-end", spin.end.toFixed(1) + "deg");
-    el.style.setProperty("--logo-rain-delay", rand(0, 4.5).toFixed(2) + "s");
-    el.style.setProperty("--logo-rain-duration", durationS.toFixed(2) + "s");
-    el.addEventListener("animationend", onRainEnd);
+    var spinStart = rand(-45, 45);
+    var spinEnd = spinStart + rand(-180, 180);
+    var sway = rand(-80, 80);
+    var durationS = rand(FALL_DURATION_MIN_S, FALL_DURATION_MAX_S);
+    el.style.setProperty("--flake-spin-start", spinStart.toFixed(1) + "deg");
+    el.style.setProperty("--flake-spin-end", spinEnd.toFixed(1) + "deg");
+    el.style.setProperty("--flake-sway", sway.toFixed(0) + "px");
+    el.style.setProperty("--flake-fall-delay", rand(0, 8).toFixed(2) + "s");
+    el.style.setProperty("--flake-fall-duration", durationS.toFixed(2) + "s");
+    el.addEventListener("animationend", onFallEnd);
     container.appendChild(el);
     active.push(el);
     return el;
   }
 
-  function removeLogo(el) {
+  function removeFlake(el) {
     var i = active.indexOf(el);
     if (i !== -1) active.splice(i, 1);
-    el.removeEventListener("animationend", onRainEnd);
+    el.removeEventListener("animationend", onFallEnd);
     el.remove();
   }
 
   function queueSpawn(delayMs) {
     window.setTimeout(function () {
-      if (active.length >= MAX_LOGOS) return;
-      spawnLogo();
+      if (active.length >= MAX_FLAKES) return;
+      spawnFlake();
     }, delayMs);
   }
 
   function topUpIfNeeded() {
-    if (active.length >= MAX_LOGOS) return;
+    if (active.length >= MAX_FLAKES) return;
     var want = desiredCount();
     if (active.length < want) {
-      queueSpawn(rand(450, 3800));
+      queueSpawn(rand(250, 1800));
     }
   }
 
-  function onRainEnd(ev) {
-    if (ev.animationName !== "hero-backdrop-logo-rain") return;
-    removeLogo(ev.currentTarget);
-    queueSpawn(rand(350, 4200));
-    if (active.length < MIN_LOGOS) {
-      queueSpawn(rand(120, 1800));
+  function onFallEnd(ev) {
+    if (ev.animationName !== "hero-backdrop-snow-fall") return;
+    removeFlake(ev.currentTarget);
+    queueSpawn(rand(100, 2200));
+    if (active.length < MIN_FLAKES) {
+      queueSpawn(rand(80, 900));
     } else {
       topUpIfNeeded();
     }
   }
 
-  function initRain() {
+  function initSnow() {
     if (reduceMotion) {
-      var n = randInt(MIN_LOGOS, MAX_LOGOS);
+      var n = randInt(MIN_FLAKES, MAX_FLAKES);
       var i;
       for (i = 0; i < n; i++) {
-        window.setTimeout(spawnLogo, rand(0, 2400));
+        window.setTimeout(spawnFlake, rand(0, 1200));
       }
       return;
     }
@@ -105,19 +104,19 @@
     var initial = desiredCount();
     var j;
     for (j = 0; j < initial; j++) {
-      queueSpawn(rand(0, 7500));
+      queueSpawn(rand(0, 8000));
     }
 
     window.setInterval(function () {
-      if (active.length < MIN_LOGOS) {
-        queueSpawn(rand(80, 900));
-      } else if (active.length < MAX_LOGOS) {
+      if (active.length < MIN_FLAKES) {
+        queueSpawn(rand(80, 700));
+      } else if (active.length < MAX_FLAKES) {
         topUpIfNeeded();
       }
     }, 2200);
   }
 
-  initRain();
+  initSnow();
 })();
 
 (function () {
@@ -467,7 +466,7 @@
     }
     if (focusIdx === -1) return;
     if (e.key === "ArrowRight") {
-      e.preventDefault();
+      e.preventEvent();
       goToIndex(focusIdx + 1);
       tabs[Math.min(n - 1, focusIdx + 1)].focus();
     } else if (e.key === "ArrowLeft") {
