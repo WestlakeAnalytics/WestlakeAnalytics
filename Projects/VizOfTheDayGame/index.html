@@ -68,7 +68,7 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:96px;line-heigh
 .card.win{transform:scale(1.03);box-shadow:0 14px 0 rgba(0,0,0,.28),0 0 0 6px var(--gold),0 0 50px 8px rgba(255,200,61,.65)}
 .card.win .num{color:#0c9c80}
 .card.lose{opacity:.55;filter:grayscale(.5);transform:scale(.97)}
-.card.chosen::after{content:"YOUR PICK";position:absolute;top:14px;right:-44px;transform:rotate(35deg);background:var(--pink);color:#fff;font-weight:800;font-size:13px;letter-spacing:2px;padding:5px 56px}
+.card.chosen::after{content:"YOUR PICK";position:absolute;top:64px;left:12px;background:var(--pink);color:#fff;font-weight:800;font-size:13px;letter-spacing:2px;padding:5px 12px;border-radius:8px;z-index:2}
 .votd{position:absolute;top:12px;right:12px;background:rgba(20,24,58,.92);color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px;padding:7px 14px;border-radius:999px;border:2px solid var(--gold)}
 .votd span{color:var(--gold);letter-spacing:1.5px;margin-right:6px;font-size:12px}
 .stays{position:absolute;left:12px;bottom:12px;background:var(--mint);color:#04323a;font-family:Anton,sans-serif;font-size:20px;letter-spacing:1.5px;padding:5px 16px;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
@@ -119,13 +119,111 @@ h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:96px;line-heigh
 #recap i{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:Anton;font-size:26px}
 #recap i.ok{background:var(--mint);color:#04323a}#recap i.no{background:var(--pink);color:#fff}
 
+.modes{display:flex;gap:28px}
+.pick.alt{background:linear-gradient(180deg,#b4f7ea,var(--mint) 55%,#12a98f);box-shadow:0 6px 0 #0a6657;color:#04323a}
+.pick.alt:active{box-shadow:0 2px 0 #0a6657}
+.pick.onimg{position:absolute;right:12px;bottom:12px;font-size:22px;padding:9px 22px;box-shadow:0 5px 0 #a35a00}
+body.group .solo,body.group .pick.onimg{display:none}
+.card.done .pick.onimg{display:none}
+body.solo .card.pickable{cursor:pointer}
+body.solo .card.pickable:hover{transform:translateY(-5px)}
+.ban.solo{padding:4px 18px;min-width:110px}
 footer{position:absolute;left:40px;right:40px;bottom:20px;font-size:13px;color:#8f95c4;display:flex;justify-content:space-between;z-index:2}
 footer a{color:#b9bff0}
 .confetti{position:absolute;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(960px) rotate(720deg);opacity:.9}}
+
+/* ---------- mobile / small screens: ONE fixed-height screen, no scrolling ---------- */
+html:has(body.mobile),body.mobile{height:100%;overflow:hidden}
+body.mobile #wrap{position:fixed;inset:0;display:block}
+body.mobile #stage{width:100%;height:100%;transform:none!important;border-radius:0;padding:16px 10px 4px;display:flex;flex-direction:column;overflow:hidden}
+body.mobile .lights{height:10px;background-size:26px 10px}
+body.mobile .lights.top{top:2px}body.mobile .lights.bot{bottom:2px}
+body.mobile header{position:static;height:auto;flex:none;flex-direction:row;align-items:center;justify-content:space-between;margin:0 0 6px}
+body.mobile .titlebox{width:auto;height:46px;flex:none}
+body.mobile h1{font-size:32px;-webkit-text-stroke:1px #5a2d00;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+body.mobile .sub{left:100px;top:25px;font-size:15px;white-space:nowrap;text-shadow:0 2px 0 #04323a}
+body.mobile .hud{gap:8px}
+body.mobile #dots{display:none}
+body.mobile #dots i{width:9px;height:9px;border-width:1px}
+body.mobile .ban{min-width:0;padding:0 14px;border-radius:10px;border-width:1px}
+body.mobile .ban b{font-size:20px;line-height:1.5}
+body.mobile .ban span{display:none}
+body.mobile .mute{width:32px;height:32px;font-size:14px}
+body.mobile .screen{position:static;flex:1;min-height:0}
+body.mobile .screen.on{display:flex;flex-direction:column}
+body.mobile .center{height:100%;justify-content:center;padding:0 4px}
+body.mobile .center .big{font-size:38px;margin-bottom:8px}
+body.mobile .center p{font-size:15px;line-height:1.4}
+body.mobile .rules{gap:8px;margin:14px 0 16px;flex-wrap:nowrap}
+body.mobile .rule{width:30%;min-width:0;padding:8px 4px;border-radius:12px}
+body.mobile .rule b{font-size:30px}body.mobile .rule span{font-size:12px}
+body.mobile .modes{flex-direction:column;gap:12px;width:100%;max-width:320px}
+body.mobile .go{font-size:26px;padding:12px 24px;width:100%}
+body.mobile .go small{font-size:11px}
+body.mobile .cards{position:relative;top:auto;left:auto;right:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+body.mobile #cardA,body.mobile #cardB{order:0}
+body.mobile .card{width:100%;height:auto;flex:1;min-height:0;display:flex;flex-direction:column;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.28),0 0 0 3px rgba(255,255,255,.1)}
+body.mobile .card.win{transform:none;box-shadow:0 4px 0 rgba(0,0,0,.28),0 0 0 4px var(--gold),0 0 22px 4px rgba(255,200,61,.6)}
+body.mobile .card.lose{transform:none}
+body.mobile .card .img{flex:1;min-height:0;height:auto;border-bottom-width:3px}
+body.mobile .card .badge{width:30px;height:30px;font-size:17px;top:8px;left:8px}
+body.mobile .votd{top:8px;right:8px;font-size:11px;padding:4px 10px}
+body.mobile .votd span{font-size:10px;margin-right:4px}
+body.mobile .stays{left:8px;bottom:8px;font-size:13px;padding:3px 10px}
+body.mobile .pick.onimg{right:8px;bottom:8px;font-size:15px;padding:6px 14px;box-shadow:0 3px 0 #a35a00}
+body.mobile .card.chosen::after{top:44px;left:8px;font-size:10px;padding:3px 9px}
+body.mobile .card .info{height:auto;flex:none;padding:6px 12px 0}
+body.mobile .card h2{font-size:14px;line-height:1.15}
+body.mobile .card .by{font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mobile .lg{display:none}
+body.mobile .card .views{height:auto;flex:none;padding:2px 0 14px}
+body.mobile .num,body.mobile .mystery{font-size:32px}
+body.mobile .mystery{letter-spacing:4px}
+body.mobile .num small,body.mobile .mystery small{display:none}
+body.mobile .winflag{top:30%}
+body.mobile .winflag span{font-size:18px;padding:4px 14px}
+body.mobile .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:36px;height:36px;font-size:16px;border-width:3px;animation:none;z-index:4}
+body.mobile #result{position:static;height:auto;min-height:56px;flex:none;display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;gap:0 10px;padding:8px 2px 2px}
+body.mobile #result:has(#verdict[style*="block"]){grid-template-columns:1fr auto;justify-items:start}
+body.mobile #verdict{font-size:24px;grid-column:1;grid-row:1;line-height:1.1}
+body.mobile #why{font-size:12px;grid-column:1;grid-row:2;max-width:none;line-height:1.2}
+body.mobile #next{grid-column:1;grid-row:1/span 2;justify-self:center}
+body.mobile #result:has(#verdict[style*="block"]) #next{grid-column:2;justify-self:end}
+body.mobile .pick{font-size:20px;padding:10px 24px}
+body.mobile #loading{position:absolute;font-size:22px;text-align:center;padding:20px}
+body.mobile #end .center{justify-content:flex-start;padding-top:2px}
+body.mobile .finalscore{font-size:40px!important}
+body.mobile #rank{font-size:24px!important;margin:0!important}
+body.mobile #rankText{font-size:12.5px!important;line-height:1.3;margin:2px 0 0}
+body.mobile #featured{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+body.mobile .fv{width:auto;border-radius:9px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+body.mobile .fv img{height:clamp(40px,8vh,70px);border-bottom-width:2px}
+body.mobile .fv .rk{font-size:10px;min-width:19px;height:19px;top:3px;left:3px;padding:0 4px}
+body.mobile .fv .dt{display:none}
+body.mobile .fv .tx{padding:4px 5px 5px}
+body.mobile .fv .tt{font-size:9.5px;height:22px}
+body.mobile .fv .vw{font-size:14px;margin-top:2px}
+body.mobile .fv .vw small{display:none}
+body.mobile #again{font-size:20px;padding:9px 30px;width:auto}
+body.mobile #again small{display:none}
+body.mobile footer{position:static;flex:none;flex-direction:column;align-items:center;gap:0;text-align:center;font-size:9px;line-height:1.3;margin-top:2px;padding:0 4px}
+@media (orientation:landscape){
+  body.mobile .cards{flex-direction:row}
+  body.mobile .vs{top:42%}
+  body.mobile .center .big{font-size:28px;margin-bottom:2px}
+  body.mobile .center p{font-size:13px}
+  body.mobile .rules{margin:8px 0 10px}
+  body.mobile .rule b{font-size:22px}
+  body.mobile .modes{flex-direction:row;max-width:none;width:auto}
+  body.mobile .go{width:auto;font-size:22px;padding:8px 24px}
+  body.mobile #featured{grid-template-columns:repeat(6,1fr)}
+  body.mobile .fv img{height:clamp(30px,10vh,48px)}
+  body.mobile footer{flex-direction:row;justify-content:space-between}
+}
 </style>
 </head>
-<body>
+<body class="group">
 <div id="wrap"><div id="stage">
   <div class="lights top"></div><div class="lights bot"></div>
 
@@ -133,7 +231,7 @@ footer a{color:#b9bff0}
     <div class="titlebox"><h1>Viz of the Day</h1><div class="sub">Higher or Lower?</div></div>
     <div class="hud">
       <div><div id="dots"></div><div class="ban" style="padding:4px 22px"><b id="score">1/10</b><span>Round</span></div></div>
-      <div id="streak" style="display:none"></div>
+      
       <button class="mute" id="mute" title="Sound on/off">🔊</button>
     </div>
   </header>
@@ -142,13 +240,16 @@ footer a{color:#b9bff0}
   <section class="screen on" id="intro">
     <div class="center">
       <div class="big">Come on down!</div>
-      <p>Two <b>2026 Tableau Public Viz of the Day</b> winners go head to head.<br>Which one has been viewed the most? Talk it over as a group, call it, then reveal the real numbers.</p>
+      <p>Two <b>2026 Tableau Public Viz of the Day</b> winners go head to head.<br>Which one has been viewed the most? <b>The higher viz stays on</b> to face a new challenger.</p>
       <div class="rules">
         <div class="rule"><b>10</b><span>rounds</span></div>
         <div class="rule"><b>2</b><span>vizzes per round</span></div>
         <div class="rule"><b id="poolN">3,300+</b><span>2026 vizzes in the pool</span></div>
       </div>
-      <button class="pick go" id="start">Let's play!<small>or press Enter</small></button>
+      <div class="modes">
+        <button class="pick go" id="startGroup">Group play<small>host reveals the answer · press Enter</small></button>
+        <button class="pick go alt" id="startSolo">Solo play<small>pick the higher viz · keep score</small></button>
+      </div>
     </div>
   </section>
 
@@ -171,7 +272,7 @@ footer a{color:#b9bff0}
   <!-- RESULTS -->
   <section class="screen" id="end">
     <div class="center">
-      <div class="finalscore" style="font-size:64px">That’s a wrap!</div>
+      <div class="finalscore" id="endTitle" style="font-size:64px">That’s a wrap!</div>
       <div id="rank" style="font-size:34px;margin:0 0 2px"></div>
       <p id="rankText" style="font-size:18px"></p>
       <div id="featured"></div>
@@ -180,8 +281,8 @@ footer a{color:#b9bff0}
   </section>
 
   <footer>
-    <span>Data: Tableau Public Viz of the Day API · view counts as of <span id="asof"></span> · vizzes courtesy of their authors</span>
-    <span>designed by Chris Westlake</span>
+    <span>Data: Tableau Public Viz of the Day API · view counts as of <span id="asof"></span><span class="lg"> · vizzes courtesy of their authors</span></span>
+    <span>Initial idea by Ella Worsdale · designed by Chris Westlake</span>
   </footer>
 </div></div>
 
@@ -192,7 +293,7 @@ const ROUNDS = 10;
 const $ = id => document.getElementById(id);
 
 /* ---------- scale 1400x900 stage to fit window ---------- */
-function fit(){const s=Math.min(innerWidth/1400,innerHeight/900);$('stage').style.transform=`scale(${s})`}
+function fit(){const m=innerWidth<=820||innerHeight<=520;document.body.classList.toggle('mobile',m);$('stage').style.transform=m?'none':`scale(${Math.min(innerWidth/1400,innerHeight/900)})`}
 addEventListener('resize',fit);fit();
 
 /* ---------- sound ---------- */
@@ -279,10 +380,10 @@ const fmtDate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numer
 
 function cardHTML(v,label,im){
   const href='https://public.tableau.com/app/profile/'+v.u.replace('/viz/','/viz/');
-  return `<div class="img"><div class="badge">${label}</div><div class="votd"><span>VOTD</span>${fmtDate(v.d)}</div></div>
+  return `<div class="img"><div class="badge">${label}</div><div class="votd"><span>VOTD</span>${fmtDate(v.d)}</div><button class="pick onimg" type="button">This one!</button></div>
   <div class="winflag"><span>MORE VIEWS!</span></div>
   <div class="info"><h2>${esc(v.t)}</h2>
-    <div class="by">by ${esc(v.a)} · <a href="${href}" target="_blank" rel="noopener">view on Tableau Public ↗</a></div></div>
+    <div class="by">by ${esc(v.a)} · <a href="${href}" target="_blank" rel="noopener">view<span class="lg"> on Tableau Public</span> ↗</a></div></div>
   <div class="views">
     <div class="mystery">? ? ?<small>views</small></div>
     <div class="num"><span class="n">0</span><small>views</small></div>
@@ -291,6 +392,8 @@ function cardHTML(v,label,im){
 function fillCard(el,v,label,im,isChamp){
   el.className='card';el.innerHTML=cardHTML(v,label,im);
   const slot=el.querySelector('.img');im.alt=v.t;slot.prepend(im);
+  el.querySelector('.onimg').onclick=e=>{e.stopPropagation();choose(label)};
+  el.onclick=e=>{if(!e.target.closest('a'))choose(label)};
   if(isChamp){
     el.classList.add('revealed','champ');
     el.querySelector('.n').textContent=fmt(v.v);
@@ -309,7 +412,7 @@ function updateHud(){
 }
 
 async function startRound(){
-  locked=true;
+  locked=true;if(document.body.classList.contains('mobile'))window.scrollTo({top:0,behavior:'smooth'});
   $('prompt').innerHTML=champ?`Round <b>${round+1}</b> of ${ROUNDS}: <b>does the new viz beat Viz ${champ.side}?</b>`:`Round <b>${round+1}</b> of ${ROUNDS}: <b>which viz has more views?</b>`;
   $('verdict').style.display=$('why').style.display='none';setAct('',false);phase='busy';
   $('hint').style.display='block';
@@ -322,7 +425,8 @@ async function startRound(){
   }
   fillCard($('cardA'),cur.a,'A',cur.ia,!!champ&&champ.side==='A');fillCard($('cardB'),cur.b,'B',cur.ib,!!champ&&champ.side==='B');
   $('loading').style.display='none';
-  locked=false;phase='ready';setAct('Reveal answer',true);
+  locked=false;phase='ready';setAct('Reveal answer',mode==='group');
+  if(mode==='solo')document.querySelectorAll('#cardA,#cardB').forEach(c=>c.classList.add('pickable'));
 }
 
 function countUp(el,to,ms){
@@ -337,26 +441,32 @@ function countUp(el,to,ms){
   });
 }
 
-let phase='busy';
+let mode='group',phase='busy';
+function choose(label){if(mode==='solo'&&phase==='ready')reveal(label)}
 function setAct(txt,show){const b=$('next');b.textContent=txt;b.style.display=show?'inline-block':'none'}
-async function reveal(){
+async function reveal(pick){
   if(phase!=='ready')return;phase='busy';locked=true;sfx.pick();
   $('hint').style.display='none';setAct('',false);
   const A=cur.a,B=cur.b,winner=A.v>B.v?'A':'B';
   const cA=$('cardA'),cB=$('cardB');
-  [cA,cB].forEach(c=>c.classList.add('revealed'));
+  [cA,cB].forEach(c=>{c.classList.add('revealed','done');c.classList.remove('pickable')});
+  if(pick)(pick==='A'?cA:cB).classList.add('chosen');
   await Promise.all([cA.classList.contains('champ')?0:countUp(cA.querySelector('.n'),A.v,1800),cB.classList.contains('champ')?0:countUp(cB.querySelector('.n'),B.v,1800)]);
   (winner==='A'?cA:cB).classList.add('win');(winner==='A'?cB:cA).classList.add('lose');
-  history.push({ok:true,a:A,b:B});sfx.win();
+  const ok=pick?pick===winner:true;
+  if(pick){if(ok){score++;streak++}else streak=0}
+  history.push({ok,a:A,b:B});if(ok){sfx.win();if(pick&&streak>=3)confetti(streak>=5?90:45)}else sfx.lose();
   const hi=Math.max(A.v,B.v),lo=Math.min(A.v,B.v);
-  const v=$('verdict');v.className='ok';const kept=champ&&champ.side===winner;v.textContent=!champ?'Viz '+winner+' wins!':kept?'Viz '+winner+' stays on!':'New champion: Viz '+winner+'!';v.style.display='block';
-  $('why').innerHTML=`<b>${fmt(hi-lo)}</b> more views: <b>${(hi/lo).toFixed(hi/lo<2?2:1)}×</b> the other viz.`;$('why').style.display='block';
+  const v=$('verdict');v.className=ok?'ok':'no';const kept=champ&&champ.side===winner;
+  const stayTxt=!champ?'Viz '+winner+' wins!':kept?'Viz '+winner+' stays on!':'New champion: Viz '+winner+'!';
+  v.textContent=pick?(ok?'Correct!':'Not quite!'):stayTxt;v.style.display='block';
+  $('why').innerHTML=`<b>${fmt(hi-lo)}</b> more views: <b>${(hi/lo).toFixed(hi/lo<2?2:1)}×</b> the other viz.${pick?' '+stayTxt:''}`;$('why').style.display='block';
   setAct(round===ROUNDS-1?'Finish →':'Next round →',true);phase='revealed';
   updateHud();
   champ={i:winner==='A'?cur.xa:cur.xb,side:winner,wins:(champ&&champ.side===winner)?champ.wins+1:1};
   if(round<ROUNDS-1){nextPair=buildRound(round+1);nextPair.catch(()=>{})}
 }
-function act(){ if(phase==='ready')reveal(); else if(phase==='revealed')advance(); }
+function act(){ if(phase==='ready'){if(mode==='group')reveal()} else if(phase==='revealed')advance(); }
 
 function advance(){
   round++;
@@ -375,7 +485,14 @@ function finish(){
   show('end');sfx.fan();
   const seen=new Map();history.forEach(h=>{seen.set(h.a.u,h.a);seen.set(h.b.u,h.b)});
   const list=[...seen.values()].sort((x,y)=>y.v-x.v);
-  $('rank').textContent=list.length+' vizzes featured';$('rankText').textContent='Every viz from this game, ranked by views';
+  if(mode==='solo'){
+    const r=[...RANKS].reverse().find(x=>score>=x[0]);
+    $('endTitle').innerHTML=score+'<span style="font-size:.55em;opacity:.6">/10</span>';
+    $('rank').textContent=r[1];$('rankText').textContent=r[2]+' Here are the '+list.length+' vizzes you saw, ranked by views.';
+  }else{
+    $('endTitle').textContent='That’s a wrap!';
+    $('rank').textContent=list.length+' vizzes featured';$('rankText').textContent='Every viz from this game, ranked by views';
+  }
   $('featured').innerHTML=list.map((v,i)=>`<a class="fv" href="https://public.tableau.com/app/profile/${v.u}" target="_blank" rel="noopener"><img src="${v.i}" alt=""><span class="rk">#${i+1}</span><span class="dt">${fmtDate(v.d)}</span><div class="tx"><div class="tt">${esc(v.t)}</div><div class="vw">${fmt(v.v)}<small>views</small></div></div></a>`).join('');
   confetti(120);
   updateHud();
@@ -384,7 +501,7 @@ function confetti(n){
   const cols=['#ffc83d','#2ee6c5','#ff4f87','#fff','#7aa2ff'];
   for(let i=0;i<n;i++){
     const c=document.createElement('div');c.className='confetti';
-    c.style.left=Math.random()*1400+'px';c.style.background=cols[rnd(cols.length)];
+    c.style.left=Math.random()*$('stage').offsetWidth+'px';c.style.background=cols[rnd(cols.length)];
     c.style.animationDuration=(1.8+Math.random()*1.8)+'s';c.style.animationDelay=Math.random()*.5+'s';
     $('stage').appendChild(c);setTimeout(()=>c.remove(),4500);
   }
@@ -394,12 +511,17 @@ function newGame(){
   round=0;score=0;streak=0;history=[];used=new Set();nextPair=null;cur=null;champ=null;
   buildDots();show('q');startRound();
 }
-$('start').onclick=newGame;$('again').onclick=newGame;$('next').onclick=act;
+function startMode(m){mode=m;document.body.classList.remove('group','solo');document.body.classList.add(m);newGame()}
+$('startGroup').onclick=()=>startMode('group');$('startSolo').onclick=()=>startMode('solo');$('again').onclick=newGame;$('next').onclick=act;
 addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '){
     e.preventDefault();
-    if($('intro').classList.contains('on')||$('end').classList.contains('on'))newGame();
+    if($('intro').classList.contains('on'))startMode('group');
+    else if($('end').classList.contains('on'))newGame();
     else act();
+  }else if(mode==='solo'&&phase==='ready'&&$('q').classList.contains('on')){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')choose('A');
+    if(e.key==='ArrowRight'||e.key==='b'||e.key==='B')choose('B');
   }
 });
 $('poolN').textContent=fmt(DATA.length);
